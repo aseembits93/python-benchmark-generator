@@ -1,0 +1,54 @@
+"""Auto-generated benchmarks for {{ package_name }}."""
+
+import tracemalloc
+import pytest
+
+{% for import_stmt in import_statements %}
+{{ import_stmt }}
+{% endfor %}
+
+{% for fixture in fixtures %}
+{{ fixture }}
+
+{% endfor %}
+
+{% for benchmark in benchmarks %}
+def {{ benchmark.test_name }}(benchmark{% if benchmark.fixtures_needed %}, {{ benchmark.fixtures_needed | join(', ') }}{% endif %}):
+    """{{ benchmark.description }}
+
+    Source: {{ benchmark.source }} (frequency: {{ benchmark.frequency }})
+    Extracted from: {{ benchmark.origins | join(', ') }}
+    Complexity: {{ "%.2f" | format(benchmark.complexity_score) }}
+    """
+{% if benchmark.setup_code %}
+    # Setup
+{{ benchmark.setup_code | indent(4, first=True) }}
+
+{% endif %}
+    # Benchmark
+    def run_benchmark():
+        {% if benchmark.memory_tracking %}
+        tracemalloc.start()
+        {% endif %}
+        {{ benchmark.call_code }}
+        {% if benchmark.memory_tracking %}
+        _, peak = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+        return result, peak
+        {% else %}
+        return result
+        {% endif %}
+
+    {% if benchmark.memory_tracking %}
+    result, peak_mem = benchmark(run_benchmark)
+    benchmark.extra_info['peak_memory_mb'] = peak_mem / 1024 / 1024
+    {% else %}
+    result = benchmark(run_benchmark)
+    {% endif %}
+
+{% if benchmark.correctness_check %}
+    # Correctness check
+{{ benchmark.correctness_check | indent(4, first=True) }}
+{% endif %}
+
+{% endfor %}

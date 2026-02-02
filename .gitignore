@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Distribution
+uv.lock
+
+# Benchmarks output
+benchmarks/
+lerobot_benchmarks/
+optimize_me_benchmarks/
+
+# Temporary files
+*.log
+.DS_Store
+lerobot_generation.log
+
+# Downloaded repos (test fixtures)
+lerobot/
+optimize-me/
+
+# Sample package (keep as example but ignore generated files)
+sample_package/__pycache__/
+sample_package/*.pyc

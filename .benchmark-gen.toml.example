@@ -1,0 +1,67 @@
+# Example configuration file for benchmark-generator
+# Copy this to .benchmark-gen.toml and customize for your package
+
+[package]
+# Name of the package to benchmark
+name = "mypackage"
+
+# Path to the package source code (optional, auto-detected if not specified)
+# path = "./src/mypackage"
+
+[output]
+# Directory where generated benchmarks will be written
+directory = "./benchmarks"
+
+[discovery]
+# Patterns to include/exclude during API discovery
+include_patterns = ["*"]
+exclude_patterns = ["*.internal.*", "*._*"]
+
+# Minimum number of times a pattern must appear to be included
+min_usage_count = 2
+
+[sources]
+# Which sources to analyze for usage patterns
+analyze_tests = true
+analyze_examples = true
+analyze_traces = false        # Not yet implemented
+analyze_dependents = false    # Not yet implemented
+
+[sources.dependents]
+# Settings for analyzing dependent projects (when enabled)
+max_dependents = 100
+sample_size = 20
+min_stars = 10
+# cache_dir = ".benchmark-gen-cache"
+
+[generation]
+# Which metrics to track
+performance_metrics = ["time", "memory"]
+
+# Whether to include correctness checks in benchmarks
+correctness_check = true
+
+# pytest-benchmark settings
+warmup_rounds = 3
+test_iterations = 100
+
+# Optional timeout for benchmarks (in seconds)
+# timeout_seconds = 30
+
+# Manual benchmark scenarios (optional)
+# Define custom scenarios that aren't extracted automatically
+# [[manual_scenarios]]
+# name = "large_dataset"
+# api = "mypackage.process_data"
+# setup = "data = generate_large_dataset(rows=10000)"
+# args = {data = "data", mode = "fast"}
+# description = "Benchmark with large dataset"
+
+# [[manual_scenarios]]
+# name = "concurrent_access"
+# api = "mypackage.database.query"
+# setup = """
+# db = mypackage.database.connect()
+# query = 'SELECT * FROM users WHERE id = ?'
+# """
+# args = {query = "query", params = [1]}
